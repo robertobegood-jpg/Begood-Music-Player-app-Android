@@ -143,7 +143,7 @@ Kotlin + Jetpack Compose, reprodução com Media3/ExoPlayer, tags com JAudioTagg
 app/src/main/java/br/com/begood/bmp/
   player/   serviço de música (MediaLibraryService), equalizador, modo estudo
   data/     biblioteca (MediaStore), tags, letras, playlists, estatísticas, Genius, capas
-  ui/       telas em Compose, tema âmbar e cafezinho (Pix)
+  ui/       telas em Compose, tema Oficina e cafezinho (Pix)
 ```
 
 - Equalizador: filtros biquad (Audio EQ Cookbook) num `AudioProcessor` do ExoPlayer (`player/Equalizador.kt`).

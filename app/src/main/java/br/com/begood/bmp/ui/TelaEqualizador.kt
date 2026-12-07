@@ -44,7 +44,6 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
@@ -193,8 +192,8 @@ private fun Linha(rotulo: String, valor: String) {
 /** Desenho da curva de resposta (20 Hz a 20 kHz, ±15 dB). */
 @Composable
 private fun Curva(cfg: ConfigEq) {
-    val cor = if (cfg.ligado) Ambar else Color(0xFF6B7180)
-    val grade = Color(0xFF2B303B)
+    val cor = if (cfg.ligado) Oficina.destaque else Oficina.textoSuave
+    val grade = Oficina.linha
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
         Column(Modifier.padding(8.dp)) {
             Canvas(Modifier.fillMaxWidth().height(160.dp)) {
@@ -205,7 +204,7 @@ private fun Curva(cfg: ConfigEq) {
                     val x = freqParaPos(f) * w
                     drawLine(grade, Offset(x, 0f), Offset(x, h))
                 }
-                for (db in listOf(-10.0, -5.0, 0.0, 5.0, 10.0)) drawLine(if (db == 0.0) Color(0xFF3A404D) else grade, Offset(0f, y(db)), Offset(w, y(db)))
+                for (db in listOf(-10.0, -5.0, 0.0, 5.0, 10.0)) drawLine(if (db == 0.0) Oficina.linhaForte else grade, Offset(0f, y(db)), Offset(w, y(db)))
                 val caminho = Path()
                 val passos = 160
                 for (i in 0..passos) {

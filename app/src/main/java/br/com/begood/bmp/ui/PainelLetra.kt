@@ -51,7 +51,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -122,7 +121,7 @@ fun PainelLetra(vm: AppViewModel, modifier: Modifier = Modifier, cabecalho: @Com
         else estado = EstadoLetra.Nenhuma()
     }
 
-    val aviso = MaterialTheme.typography.bodyLarge.copy(color = Color(0xFF8A8F9C), textAlign = TextAlign.Center)
+    val aviso = MaterialTheme.typography.bodyLarge.copy(color = Oficina.textoSuave, textAlign = TextAlign.Center)
     Column(modifier) {
         // Cabeçalho (título e artista) com o menu ⋮ das opções da letra.
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -172,7 +171,7 @@ fun PainelLetra(vm: AppViewModel, modifier: Modifier = Modifier, cabecalho: @Com
                         OutlinedButton(shape = RectangleShape, onClick = { editando = "" }) {
                             Icon(Icons.Filled.ContentPaste, null); Text("  Colar ou escrever a letra")
                         }
-                        Text("Dica: no Google, copie a letra e volte aqui para colar.", style = MaterialTheme.typography.bodySmall, color = Color(0xFF8A8F9C))
+                        Text("Dica: no Google, copie a letra e volte aqui para colar.", style = MaterialTheme.typography.bodySmall, color = Oficina.textoSuave)
                     }
                 }
                 is EstadoLetra.Pronta -> ListaLetra(e.letra, vm.tocador)
@@ -252,10 +251,10 @@ private fun ListaLetra(letra: Letra, tocador: Tocador) {
         itemsIndexed(letra.linhas) { i, linha ->
             val cor by animateColorAsState(
                 when {
-                    !letra.sincronizada -> Color(0xFFE6E6E6)
-                    i == atual -> Ambar
-                    i < atual -> Color(0xFF8A8F9C)
-                    else -> Color(0xFFE6E6E6)
+                    !letra.sincronizada -> Oficina.texto
+                    i == atual -> Oficina.destaque
+                    i < atual -> Oficina.textoSuave
+                    else -> Oficina.texto
                 }, label = "corLinha",
             )
             Text(

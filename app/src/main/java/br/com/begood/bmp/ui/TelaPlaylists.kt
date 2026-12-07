@@ -168,7 +168,7 @@ fun AbaPlaylists(vm: AppViewModel, lib: Biblioteca) {
 @Composable
 private fun Icone(icone: ImageVector, modifier: Modifier = Modifier.size(48.dp), tamanhoIcone: androidx.compose.ui.unit.Dp = 24.dp) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small, modifier = modifier) {
-        Box(contentAlignment = Alignment.Center) { Icon(icone, null, tint = Ambar, modifier = Modifier.size(tamanhoIcone)) }
+        Box(contentAlignment = Alignment.Center) { Icon(icone, null, tint = Oficina.destaque, modifier = Modifier.size(tamanhoIcone)) }
     }
 }
 
@@ -303,7 +303,7 @@ fun TelaGenius(vm: AppViewModel, lib: Biblioteca, semente: Musica) {
                 Capa(semente.capa, Modifier.size(100.dp), tamanhoIcone = 48.dp)
                 Column(Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Filled.AutoAwesome, null, tint = Ambar, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Filled.AutoAwesome, null, tint = Oficina.destaque, modifier = Modifier.size(18.dp))
                         Text(" Genius a partir de", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(semente.titulo, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -363,7 +363,7 @@ fun JanelaAdicionarPlaylist(vm: AppViewModel, ids: List<Long>, fechar: () -> Uni
                 if (nova) OutlinedTextField(nome, { nome = it }, singleLine = true, label = { Text("Nome da playlist") }, modifier = Modifier.fillMaxWidth())
                 else LazyColumn(Modifier.heightIn(max = 360.dp)) {
                     item {
-                        ListItem(leadingContent = { Icon(Icons.Filled.Add, null, tint = Ambar) }, headlineContent = { Text("Nova playlist") },
+                        ListItem(leadingContent = { Icon(Icons.Filled.Add, null, tint = Oficina.destaque) }, headlineContent = { Text("Nova playlist") },
                             modifier = Modifier.clickable { nova = true })
                     }
                     items(vm.playlists.sortedWith { a, b -> collator.compare(a.nome, b.nome) }, key = { it.id }) { p ->

@@ -85,7 +85,7 @@ fun TelaConfiguracoes(vm: AppViewModel) {
         }
         items(vm.pastas, key = { "p:$it" }) { p ->
             ListItem(
-                leadingContent = { Icon(Icons.Filled.Folder, null, tint = Ambar) },
+                leadingContent = { Icon(Icons.Filled.Folder, null, tint = Oficina.destaque) },
                 headlineContent = { Text(p.substringAfterLast('/').ifEmpty { p }) },
                 supportingContent = { Text("$p · ${Repositorio.quantidadeEm(p)} música(s)") },
                 trailingContent = { IconButton(onClick = { vm.removerPasta(p) }) { Icon(Icons.Filled.Delete, "Remover pasta") } },
@@ -120,7 +120,7 @@ fun TelaConfiguracoes(vm: AppViewModel) {
         item { HorizontalDivider(Modifier.padding(vertical = 8.dp)); Titulo("Bluetooth") }
         item {
             ListItem(
-                leadingContent = { Icon(Icons.Filled.Bluetooth, null, tint = Ambar) },
+                leadingContent = { Icon(Icons.Filled.Bluetooth, null, tint = Oficina.destaque) },
                 headlineContent = { Text("Voltar a tocar ao conectar") },
                 supportingContent = { Text("Quando um fone, caixa de som ou carro Bluetooth conectar, continua a música de onde parou.") },
                 trailingContent = { Switch(retomar, { retomar = it; Preferencias.retomarBluetooth = it }) },
@@ -139,7 +139,7 @@ fun TelaConfiguracoes(vm: AppViewModel) {
         item { HorizontalDivider(Modifier.padding(vertical = 8.dp)); Titulo("Letras") }
         item {
             ListItem(
-                leadingContent = { Icon(Icons.Filled.Lyrics, null, tint = Ambar) },
+                leadingContent = { Icon(Icons.Filled.Lyrics, null, tint = Oficina.destaque) },
                 headlineContent = { Text("Buscar letra na internet sozinho") },
                 supportingContent = { Text("Se a música não tiver letra, procura no LRCLIB (gratuito, com letras sincronizadas).") },
                 trailingContent = { Switch(letraAuto, { letraAuto = it; Preferencias.letraAutomatica = it }) },

@@ -1,6 +1,7 @@
 package br.com.begood.bmp.ui
 
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.verticalScroll
@@ -35,7 +36,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
@@ -85,6 +85,7 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
@@ -107,11 +108,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -129,7 +132,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun AppCelular(vm: AppViewModel, pedirPermissao: () -> Unit) {
-    MaterialTheme(colorScheme = CoresEscuras) {
+    TemaOficina {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             val lib = vm.biblioteca
             when {
@@ -149,7 +152,7 @@ fun AppCelular(vm: AppViewModel, pedirPermissao: () -> Unit) {
 private fun TelaPermissao(pedir: () -> Unit) {
     Box(Modifier.fillMaxSize().systemBarsPadding().padding(24.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Icon(Icons.Filled.LibraryMusic, null, tint = Ambar, modifier = Modifier.size(80.dp))
+            Icon(Icons.Filled.LibraryMusic, null, tint = Oficina.destaque, modifier = Modifier.size(80.dp))
             Text("Begood Music Player", style = MaterialTheme.typography.headlineMedium)
             Text("Para tocar suas músicas, o app precisa de permissão para ler os arquivos de áudio do celular.", textAlign = TextAlign.Center)
             Button(shape = RectangleShape, onClick = pedir) { Text("Permitir acesso às músicas") }
@@ -250,7 +253,7 @@ private fun Principal(vm: AppViewModel, lib: Biblioteca) {
         bottomBar = {
             if (tela !is Tela.EditarTags) Column {
                 MiniPlayer(vm.tocador) { vm.abrir(Tela.TocandoAgora) }
-                if (mostrarAbas && !paisagem) NavigationBar {
+                if (mostrarAbas && !paisagem) NavigationBar(containerColor = Oficina.painel) {
                     Aba.entries.forEach { a ->
                         // São 6 abas: o nome aparece só na aba aberta, para caber em telas estreitas.
                         NavigationBarItem(
@@ -258,6 +261,11 @@ private fun Principal(vm: AppViewModel, lib: Biblioteca) {
                             onClick = { vm.limparSelecao(); vm.pilha.clear(); vm.aba = a },
                             icon = { Icon(iconesAba.getValue(a), a.titulo) },
                             label = { RotuloAba(a.titulo) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = Oficina.destaque,
+                                selectedTextColor = Oficina.destaque,
+                                indicatorColor = Color.Transparent,
+                            ),
                             alwaysShowLabel = false,
                         )
                     }
@@ -267,7 +275,7 @@ private fun Principal(vm: AppViewModel, lib: Biblioteca) {
     ) { pad ->
         Row(Modifier.padding(pad).fillMaxSize()) {
         // Celular deitado: as abas ficam numa coluna à esquerda, sobrando altura para o conteúdo.
-        if (mostrarAbas && paisagem) NavigationRail {
+        if (mostrarAbas && paisagem) NavigationRail(containerColor = Oficina.painel) {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Aba.entries.forEach { a ->
                     NavigationRailItem(
@@ -275,6 +283,11 @@ private fun Principal(vm: AppViewModel, lib: Biblioteca) {
                         onClick = { vm.limparSelecao(); vm.pilha.clear(); vm.aba = a },
                         icon = { Icon(iconesAba.getValue(a), a.titulo) },
                         label = { RotuloAba(a.titulo) },
+                        colors = NavigationRailItemDefaults.colors(
+                            selectedIconColor = Oficina.destaque,
+                            selectedTextColor = Oficina.destaque,
+                            indicatorColor = Color.Transparent,
+                        ),
                         alwaysShowLabel = false,
                     )
                 }
@@ -317,7 +330,7 @@ internal fun SumiuVoltar(vm: AppViewModel) {
 @Composable
 private fun BibliotecaVazia(vm: AppViewModel) {
     Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically)) {
-        Icon(Icons.Filled.LibraryMusic, null, tint = Ambar, modifier = Modifier.size(64.dp))
+        Icon(Icons.Filled.LibraryMusic, null, tint = Oficina.destaque, modifier = Modifier.size(64.dp))
         Text(
             if (vm.pastas.isEmpty()) "Nenhuma música na pasta Music do celular." else "Nenhuma música nas pastas escolhidas.",
             style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center,
@@ -430,7 +443,7 @@ private fun CabecalhoAlbum(a: Album, vm: AppViewModel, tamanhoCapa: Dp, deLado: 
         Spacer(Modifier.height(4.dp))
         Text(
             a.artista, style = if (deLado) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary, textAlign = alinhar, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            color = MaterialTheme.colorScheme.secondary, textAlign = alinhar, maxLines = 2, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.clickable(enabled = vm.biblioteca?.artista(a.artista) != null) { vm.abrir(Tela.ArtistaTela(a.artista)) },
         )
         Spacer(Modifier.height(4.dp))
@@ -483,7 +496,7 @@ internal fun LinhaMusica(
             vm.selecionando -> ({
                 Icon(
                     if (marcada) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked, null,
-                    tint = if (marcada) Ambar else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = if (marcada) Oficina.destaque else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(if (capa) 48.dp else 28.dp).padding(if (capa) 10.dp else 2.dp),
                 )
             })
@@ -529,7 +542,7 @@ internal fun LinhaMusica(
         },
         colors = when {
             marcada -> ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
-            tocandoEsta -> ListItemDefaults.colors(headlineColor = MaterialTheme.colorScheme.primary)
+            tocandoEsta -> ListItemDefaults.colors(headlineColor = MaterialTheme.colorScheme.secondary)
             else -> ListItemDefaults.colors()
         },
         // Toque longo marca a música (para editar várias de uma vez); com marcação ativa, o toque marca/desmarca.
@@ -729,14 +742,14 @@ private fun TocandoAgora(vm: AppViewModel, onFechar: () -> Unit) {
             IconButton(onClick = onFechar) { Icon(Icons.Filled.KeyboardArrowDown, "Fechar") }
             Text("Tocando agora", style = MaterialTheme.typography.titleMedium, fontSize = tamanhoLimitado(16f), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
             IconButton(onClick = { modo = if (modo == "letra") "capa" else "letra" }) {
-                Icon(Icons.Filled.Lyrics, "Letra", tint = if (modo == "letra") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+                Icon(Icons.Filled.Lyrics, "Letra", tint = if (modo == "letra") MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface)
             }
             IconButton(onClick = { modo = if (modo == "estudo") "capa" else "estudo" }) {
                 Icon(Icons.Filled.Tune, "Estudo: velocidade, tom e repetir trecho",
-                    tint = if (modo == "estudo" || resumoEstudo() != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+                    tint = if (modo == "estudo" || resumoEstudo() != null) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface)
             }
             IconButton(onClick = { modo = if (modo == "fila") "capa" else "fila" }) {
-                Icon(Icons.AutoMirrored.Filled.QueueMusic, "Fila", tint = if (modo == "fila") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+                Icon(Icons.AutoMirrored.Filled.QueueMusic, "Fila", tint = if (modo == "fila") MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface)
             }
             IconButton(onClick = { vm.abrir(Tela.EqualizadorTela) }) { Icon(Icons.Filled.Equalizer, "Equalizador") }
             if (musica != null) Box {
@@ -770,13 +783,13 @@ private fun TocandoAgora(vm: AppViewModel, onFechar: () -> Unit) {
                     val favorita = remember(vm.versaoEstatisticas, musica.caminho) { vm.ehFavorita(musica) }
                     IconButton(onClick = { vm.alternarFavorita(musica) }) {
                         Icon(if (favorita) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, if (favorita) "Tirar das favoritas" else "Favoritar",
-                            tint = if (favorita) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(28.dp))
+                            tint = if (favorita) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(28.dp))
                     }
                 }
             }
             Text(
                 listOf(atual.artista, atual.album).filter { it.isNotEmpty() }.joinToString(" · "),
-                style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.clickable(enabled = musica != null) {
                     musica?.let { m -> vm.biblioteca?.albumDe(m)?.let { a -> vm.pilha.clear(); vm.abrir(Tela.AlbumTela(a.chave)) } }
                 },
@@ -787,7 +800,7 @@ private fun TocandoAgora(vm: AppViewModel, onFechar: () -> Unit) {
         val controles = @Composable {
             // Lembrete do modo estudo ligado (toque para abrir o painel)
             resumoEstudo()?.let { r ->
-                Text(r, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                Text(r, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.fillMaxWidth().clickable { modo = "estudo" }.padding(top = 8.dp))
             }
             Slider(
@@ -797,9 +810,9 @@ private fun TocandoAgora(vm: AppViewModel, onFechar: () -> Unit) {
                 enabled = duracao > 0,
             )
             Row(Modifier.fillMaxWidth()) {
-                Text(formatarDuracao(arrastando?.let { (it * duracao).toLong() } ?: posicao), style = MaterialTheme.typography.bodySmall)
+                Text(formatarDuracao(arrastando?.let { (it * duracao).toLong() } ?: posicao), style = MaterialTheme.typography.labelMedium)
                 Spacer(Modifier.weight(1f))
-                Text(formatarDuracao(duracao), style = MaterialTheme.typography.bodySmall)
+                Text(formatarDuracao(duracao), style = MaterialTheme.typography.labelMedium)
             }
             Controles(tocador)
             if (saida.isNotEmpty()) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
@@ -818,7 +831,7 @@ private fun TocandoAgora(vm: AppViewModel, onFechar: () -> Unit) {
                             // Deitado, título e artista já aparecem ao lado: aqui fica só o menu ⋮ da letra.
                             if (!paisagem) {
                                 Text(atual.titulo, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Text(atual.artista, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, maxLines = 1)
+                                Text(atual.artista, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary, maxLines = 1)
                             }
                         }
                     }
@@ -838,7 +851,7 @@ private fun TocandoAgora(vm: AppViewModel, onFechar: () -> Unit) {
                                     headlineContent = { Text(item.titulo, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = if (esta) FontWeight.Bold else null) },
                                     supportingContent = { Text(item.artista, maxLines = 1) },
                                     trailingContent = if (!esta) ({ IconButton(onClick = { tocador.removerDaFila(i) }) { Icon(Icons.Filled.Close, "Tirar da fila") } }) else null,
-                                    colors = if (esta) ListItemDefaults.colors(headlineColor = MaterialTheme.colorScheme.primary) else ListItemDefaults.colors(),
+                                    colors = if (esta) ListItemDefaults.colors(headlineColor = MaterialTheme.colorScheme.secondary) else ListItemDefaults.colors(),
                                     modifier = Modifier.clickable { tocador.tocarIndice(i) },
                                 )
                                 HorizontalDivider()
@@ -853,7 +866,7 @@ private fun TocandoAgora(vm: AppViewModel, onFechar: () -> Unit) {
             // Deitado: capa (ou letra/fila) à esquerda; música e controles à direita.
             Row(Modifier.weight(1f).fillMaxWidth()) {
                 Box(Modifier.weight(0.45f).fillMaxHeight(), contentAlignment = Alignment.Center) {
-                    if (modo == "capa") Capa(atual.capa, Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true), forma = RoundedCornerShape(12.dp), tamanhoIcone = 80.dp)
+                    if (modo == "capa") Capa(atual.capa, Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true), tamanhoIcone = 80.dp)
                     else painel(Modifier.fillMaxSize())
                 }
                 Column(Modifier.weight(0.55f).fillMaxHeight().padding(start = 24.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center) {
@@ -864,7 +877,7 @@ private fun TocandoAgora(vm: AppViewModel, onFechar: () -> Unit) {
         } else {
             if (modo == "capa") {
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    Capa(atual.capa, Modifier.fillMaxWidth().aspectRatio(1f), forma = RoundedCornerShape(12.dp), tamanhoIcone = 120.dp)
+                    Capa(atual.capa, Modifier.fillMaxWidth().aspectRatio(1f), tamanhoIcone = 120.dp)
                 }
                 Spacer(Modifier.height(16.dp))
                 infoMusica()
@@ -896,7 +909,7 @@ private fun Controles(tocador: Tocador) {
 @Composable
 private fun BotaoIcone(icone: ImageVector, descricao: String, ativo: Boolean = false, onClick: () -> Unit) {
     IconButton(onClick = onClick, modifier = Modifier.size(52.dp)) {
-        Icon(icone, descricao, modifier = Modifier.size(30.dp), tint = if (ativo) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+        Icon(icone, descricao, modifier = Modifier.size(30.dp), tint = if (ativo) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface)
     }
 }
 
@@ -906,7 +919,7 @@ private fun BotaoIcone(icone: ImageVector, descricao: String, ativo: Boolean = f
  */
 @Composable
 private fun RotuloAba(texto: String) {
-    Text(texto, maxLines = 1, softWrap = false, fontSize = tamanhoLimitado(11f), letterSpacing = 0.sp, style = MaterialTheme.typography.labelSmall)
+    Text(texto, maxLines = 1, softWrap = false, fontSize = tamanhoLimitado(11f), letterSpacing = 0.sp, style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.SansSerif))
 }
 
 /** Tamanho de texto que acompanha a fonte do sistema só até 115% (para textos em espaços apertados). */

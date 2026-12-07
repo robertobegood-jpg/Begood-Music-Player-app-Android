@@ -216,7 +216,7 @@ fun DialogoCafezinho(aoFechar: () -> Unit) {
                 ) { Text("Copiar chave Pix") }
                 copiado?.let {
                     Spacer(Modifier.height(8.dp))
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = Color(0xFF4CD07D), textAlign = TextAlign.Center)
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = Oficina.sucesso, textAlign = TextAlign.Center)
                 }
                 Spacer(Modifier.height(8.dp))
                 Text(
